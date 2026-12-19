@@ -36,8 +36,15 @@ Estes projetos são gratuitos/open-source para baixar e executar, sem pagar por 
 - [LTX-Video](https://github.com/Lightricks/LTX-Video) - modelo rápido de text-to-video e image-to-video; código sob Apache-2.0.
 - [CogVideo](https://github.com/zai-org/CogVideo) - modelos CogVideoX para geração de vídeo; código sob Apache-2.0.
 - [HunyuanVideo](https://github.com/Tencent-Hunyuan/HunyuanVideo) - modelo aberto de geração de vídeo da Tencent; confira a licença específica e os termos dos pesos.
+- [HunyuanVideo 1.5](https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5) - modelo leve da Tencent para geração de vídeo a partir de texto e imagem.
+- [Wan2.2](https://github.com/Wan-Video/Wan2.2) - modelos abertos avançados para geração de vídeo em escala.
 - [ComfyUI](https://github.com/Comfy-Org/ComfyUI) - interface visual local para montar fluxos de geração com diferentes modelos, incluindo vídeo.
 - [AnimateDiff](https://github.com/guoyww/AnimateDiff) - anima imagens/modelos de difusão para criar vídeos curtos; código sob Apache-2.0.
+- [LTX-2](https://github.com/Lightricks/LTX-2) - geração open-source de áudio e vídeo com suporte a inferência e treino de LoRA.
+- [Open-Sora](https://github.com/hpcaitech/Open-Sora) - framework aberto e eficiente para produção de vídeo por IA.
+- [FramePack](https://github.com/lllyasviel/FramePack) - geração de vídeo em modelos baseados em frames, otimizada para uso prático em GPUs locais.
+- [SkyReels V1](https://github.com/SkyworkAI/SkyReels-V1) - modelo open-source voltado à geração de vídeo humano realista.
+- [Stable Video Diffusion](https://github.com/Stability-AI/generative-models) - modelos da Stability AI para image-to-video e outros fluxos generativos.
 
 ## Exemplo pronto de vídeo cartoon 3D
 
