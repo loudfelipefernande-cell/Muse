@@ -27,3 +27,14 @@ Coleção de ferramentas e projetos públicos para criação de vídeos virais a
 - [agnes-video-generator](https://github.com/lcy362/agnes-video-generator) - gerador local text/image-to-video com TTS gratuito e legendas.
 - [veo4-video-generator](https://github.com/SamurAIGPT/veo4-video-generator) - SaaS open-source para text-to-video e image-to-video com Google Veo.
 - [AI-Faceless-Video-Generator](https://github.com/SamurAIGPT/AI-Faceless-Video-Generator) - gera roteiro, voz e face virtual completamente por IA.
+
+## Modelos e ferramentas grátis para rodar localmente
+
+Estes projetos são gratuitos/open-source para baixar e executar, sem pagar por geração via API. A geração local pode exigir uma GPU potente, ocupar bastante espaço e consumir eletricidade. Confira os termos de uso de cada modelo antes de usar comercialmente; licença do código e licença dos pesos podem ser diferentes.
+
+- [Wan2.1](https://github.com/Wan-Video/Wan2.1) - modelo de geração de vídeo a partir de texto ou imagem; código sob Apache-2.0.
+- [LTX-Video](https://github.com/Lightricks/LTX-Video) - modelo rápido de text-to-video e image-to-video; código sob Apache-2.0.
+- [CogVideo](https://github.com/zai-org/CogVideo) - modelos CogVideoX para geração de vídeo; código sob Apache-2.0.
+- [HunyuanVideo](https://github.com/Tencent-Hunyuan/HunyuanVideo) - modelo aberto de geração de vídeo da Tencent; confira a licença específica e os termos dos pesos.
+- [ComfyUI](https://github.com/Comfy-Org/ComfyUI) - interface visual local para montar fluxos de geração com diferentes modelos, incluindo vídeo.
+- [AnimateDiff](https://github.com/guoyww/AnimateDiff) - anima imagens/modelos de difusão para criar vídeos curtos; código sob Apache-2.0.
