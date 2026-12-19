@@ -38,3 +38,7 @@ Estes projetos são gratuitos/open-source para baixar e executar, sem pagar por 
 - [HunyuanVideo](https://github.com/Tencent-Hunyuan/HunyuanVideo) - modelo aberto de geração de vídeo da Tencent; confira a licença específica e os termos dos pesos.
 - [ComfyUI](https://github.com/Comfy-Org/ComfyUI) - interface visual local para montar fluxos de geração com diferentes modelos, incluindo vídeo.
 - [AnimateDiff](https://github.com/guoyww/AnimateDiff) - anima imagens/modelos de difusão para criar vídeos curtos; código sob Apache-2.0.
+
+## Exemplo pronto de vídeo cartoon 3D
+
+- [Roblox Reels Skill](https://github.com/playlikemen/roblox-reels-skill) - cria reels verticais cartoon 3D localmente com Three.js e Remotion; não precisa de GPU. Inclui um [vídeo MP4 pronto para assistir ou baixar](https://playlikemen.github.io/roblox-reels-skill/sample/hat-town.mp4). O repositório fornece uma skill de criação/renderização, não um modelo de IA text-to-video.
