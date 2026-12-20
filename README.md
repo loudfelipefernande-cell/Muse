@@ -16,6 +16,31 @@ docker compose up --build
 
 Abra `http://localhost:8000`.
 
+### Criar um curta animado com história e vozes
+
+Este comando usa Edge TTS para as falas em português, então precisa de internet no momento da geração:
+
+```bash
+pip install -r requirements.txt
+python -m muse_video
+```
+
+O MP4 sai em `outputs/muse-demo.mp4`. O primeiro curta é original: Leo sobe pela escada, recupera a bola e a chave, a vovó abre o baú de sorvetes, e o final apresenta o site do Muse. Cenário, personagens, boca dos falantes, legendas e movimentos são renderizados a 24 fps. Uma trilha instrumental original é criada automaticamente.
+
+Para validar a animação sem acesso à rede (sem narração; o arquivo fica com trilha e legendas), use:
+
+```bash
+python -m muse_video --offline-preview
+```
+
+Uma faixa comercial como “Numbers” não é distribuída nem incorporada. Para usar música licenciada, passe o arquivo:
+
+```bash
+python -m muse_video --music /caminho/para/faixa-licenciada.mp3
+```
+
+`--offline-preview` cria o vídeo de teste sem voz porque o Edge TTS exige conexão com a internet; o modo normal não substitui a voz por um áudio falso e interrompe com erro claro se o serviço estiver indisponível.
+
 ### Python
 
 ```bash
