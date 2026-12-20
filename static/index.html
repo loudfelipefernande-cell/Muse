@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Muse Video Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">MUSE / LOCAL AI STUDIO</p>
+        <h1>Gere vídeos a partir de fotos</h1>
+      </div>
+      <span id="status" class="status">Verificando...</span>
+    </header>
+
+    <section class="grid">
+      <form id="generator" class="panel">
+        <label>
+          Foto
+          <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" required>
+        </label>
+        <div id="preview" class="preview">
+          <span>Prévia da imagem</span>
+        </div>
+
+        <label>
+          Prompt de movimento
+          <textarea name="prompt" rows="3" placeholder="Ex.: pessoa sorrindo, cabelo ao vento, câmera lenta"></textarea>
+        </label>
+
+        <div class="row">
+          <label>
+            Motor
+            <select name="engine">
+              <option value="auto">Automático</option>
+              <option value="motion">Movimento local</option>
+              <option value="liveportrait">LivePortrait</option>
+              <option value="comfyui">ComfyUI</option>
+            </select>
+          </label>
+          <label>
+            Movimento
+            <select name="motion">
+              <option value="cinematic">Cinemático</option>
+              <option value="zoom">Zoom</option>
+              <option value="pan">Panorâmica</option>
+            </select>
+          </label>
+        </div>
+
+        <label id="drivingField">
+          Vídeo de referência (LivePortrait)
+          <input name="driving_video" type="file" accept="video/mp4,video/webm">
+        </label>
+
+        <div class="row">
+          <label>Duração
+            <input name="duration" type="number" min="1" max="30" value="5">
+          </label>
+          <label>Formato
+            <select id="format">
+              <option value="720x1280">Short 9:16</option>
+              <option value="1280x720">Paisagem 16:9</option>
+              <option value="1080x1080">Quadrado 1:1</option>
+            </select>
+          </label>
+        </div>
+        <input type="hidden" name="width" value="720">
+        <input type="hidden" name="height" value="1280">
+
+        <button id="submit" type="submit">Gerar vídeo</button>
+      </form>
+
+      <section class="panel result">
+        <div id="empty" class="empty">
+          <strong>Seu vídeo aparecerá aqui</strong>
+          <span>Envie uma foto para começar.</span>
+        </div>
+        <video id="video" controls playsinline></video>
+        <a id="download" download hidden>Baixar MP4</a>
+      </section>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

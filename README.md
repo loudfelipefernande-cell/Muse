@@ -1,6 +1,75 @@
 # Muse
 
-Coleção de ferramentas e projetos públicos para criação de vídeos virais animados em 2D e 3D.
+Muse é um gerador local de vídeos a partir de fotos, disponível em uma interface web simples.
+
+O modo padrão cria animações cinematográficas sem API externa. LivePortrait e ComfyUI podem ser ligados por variáveis de ambiente para usar modelos open source mais avançados.
+
+## Executar
+
+### Docker
+
+```bash
+docker compose up --build
+```
+
+Abra `http://localhost:8000`.
+
+### Python
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app:app --host 0.0.0.0 --port 8000
+```
+
+## Recursos
+
+- JPG, PNG e WebP.
+- Shorts 9:16, paisagem 16:9 e quadrado 1:1.
+- Zoom, panorâmica e movimento cinemático local.
+- LivePortrait com vídeo de referência.
+- ComfyUI por API local com workflow JSON.
+- Download direto do MP4.
+
+## LivePortrait
+
+Configure o script de inferência:
+
+```bash
+export LIVEPORTRAIT_SCRIPT=/opt/LivePortrait/inference.py
+export LIVEPORTRAIT_PYTHON=/opt/LivePortrait/.venv/bin/python
+export LIVEPORTRAIT_ARGS="--relative"
+uvicorn app:app --host 0.0.0.0 --port 8000
+```
+
+Ao escolher LivePortrait, envie um vídeo de referência. Os pesos e dependências do LivePortrait devem ser instalados separadamente em `https://github.com/KwaiVGI/LivePortrait`.
+
+## ComfyUI
+
+```bash
+export COMFYUI_API_URL=http://127.0.0.1:8188
+export COMFYUI_WORKFLOW=/caminho/workflow-api.json
+```
+
+No workflow exportado pela API do ComfyUI, substitua os valores desejados por:
+
+- `__IMAGE__` para o nome do arquivo enviado.
+- `__PROMPT__` para o texto digitado.
+
+## Coleção de referências
+
+Muse também reúne projetos públicos para shorts, animação e geração de vídeo:
+
+- [Wan2.1](https://github.com/Wan-Video/Wan2.1) - geração de vídeo local a partir de texto ou imagem.
+- [LTX-Video](https://github.com/Lightricks/LTX-Video) - geração rápida local de vídeo.
+- [CogVideo](https://github.com/zai-org/CogVideo) - CogVideoX para texto e imagem para vídeo.
+- [HunyuanVideo-I2V](https://github.com/Tencent-Hunyuan/HunyuanVideo-I2V) - modelo Tencent image-to-video.
+- [LivePortrait](https://github.com/KwaiVGI/LivePortrait) - animação de retratos.
+- [Stable Video Diffusion](https://github.com/Stability-AI/generative-models) - image-to-video open source.
+- [ComfyUI](https://github.com/Comfy-Org/ComfyUI) - interface visual local de fluxos generativos.
+- [AnimateDiff](https://github.com/guoyww/AnimateDiff) - animação de imagens por difusão.
+
 
 ## Projetos selecionados
 

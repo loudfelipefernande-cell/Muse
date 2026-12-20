@@ -1,0 +1,13 @@
+services:
+  muse:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      LIVEPORTRAIT_SCRIPT: ${LIVEPORTRAIT_SCRIPT:-}
+      LIVEPORTRAIT_PYTHON: ${LIVEPORTRAIT_PYTHON:-python}
+      LIVEPORTRAIT_ARGS: ${LIVEPORTRAIT_ARGS:-}
+      COMFYUI_API_URL: ${COMFYUI_API_URL:-}
+      COMFYUI_WORKFLOW: ${COMFYUI_WORKFLOW:-}
+    volumes:
+      - ./outputs:/app/outputs
