@@ -1,12 +1,14 @@
 # Muse
 
-Muse é um gerador local de vídeos a partir de fotos, disponível em uma interface web simples.
+Muse é um gerador local de vídeos a partir de fotos, disponível em uma interface web simples. O motor principal é Wan I2V: um modelo generativo que cria novos frames, não apenas um zoom na imagem.
 
-O modo padrão cria animações cinematográficas sem API externa. LivePortrait e ComfyUI podem ser ligados por variáveis de ambiente para usar modelos open source mais avançados.
+O modelo roda localmente, sem API paga. É um modelo de 14 bilhões de parâmetros; precisa de uma GPU NVIDIA compatível, espaço em disco e baixa os pesos (dezenas de GB) na primeira geração. A interface de zoom está disponível como opção, mas não usa IA.
 
 ## Executar
 
 ### Docker
+
+O Docker inicia a interface e a API; não inclui os pesos do Wan nem configura CUDA. Para gerar com Wan, use o modo Python abaixo em um ambiente com GPU, ou conecte o app a um ComfyUI já executado.
 
 ```bash
 docker compose up --build
@@ -20,14 +22,23 @@ Abra `http://localhost:8000`.
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+```
+
+Instale primeiro uma versão do PyTorch com CUDA compatível com sua placa, usando o seletor oficial em `https://pytorch.org/get-started/locally/`. Depois instale as dependências do modelo:
+
+```bash
+pip install -r requirements-ai.txt
 uvicorn app:app --host 0.0.0.0 --port 8000
 ```
+
+Na primeira geração, o Hugging Face baixa automaticamente o modelo Wan I2V 14B. É uma transferência grande e a inferência pode demorar. Sem GPU CUDA, o app informa o requisito em vez de fingir que gerou vídeo por IA. Para uma GPU com pouca VRAM, configure um servidor ComfyUI com um workflow de vídeo e use a integração ComfyUI.
 
 ## Recursos
 
 - JPG, PNG e WebP.
 - Shorts 9:16, paisagem 16:9 e quadrado 1:1.
-- Zoom, panorâmica e movimento cinemático local.
+- Geração image-to-video real com Wan 2.1 I2V.
+- Zoom de câmera local como opção sem IA.
 - LivePortrait com vídeo de referência.
 - ComfyUI por API local com workflow JSON.
 - Download direto do MP4.

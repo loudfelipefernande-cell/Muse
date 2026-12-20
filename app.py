@@ -1,4 +1,5 @@
 import json
+import importlib.util
 import os
 import shutil
 import uuid
@@ -24,15 +25,30 @@ app = FastAPI(
 
 @app.get("/api/health")
 def health():
+    try:
+        import torch
+
+        cuda_available = torch.cuda.is_available()
+        gpu_name = torch.cuda.get_device_name(0) if cuda_available else None
+    except ImportError:
+        cuda_available = False
+        gpu_name = None
+
     return {
         "status": "ok",
+        "wan_dependencies": (
+            importlib.util.find_spec("diffusers") is not None
+            and importlib.util.find_spec("torch") is not None
+        ),
+        "cuda": cuda_available,
+        "gpu": gpu_name,
         "liveportrait": bool(os.getenv("LIVEPORTRAIT_SCRIPT")),
         "comfyui": bool(os.getenv("COMFYUI_API_URL")),
     }
 
 
 @app.post("/api/generate")
-async def generate(
+def generate(
     image: UploadFile = File(...),
     prompt: str = Form(""),
     engine: str = Form("auto"),
@@ -43,8 +59,8 @@ async def generate(
     height: int = Form(1280),
     driving_video: UploadFile | None = File(None),
 ):
-    if duration < 1 or duration > 30:
-        raise HTTPException(status_code=400, detail="duration deve ficar entre 1 e 30 segundos")
+    if duration < 1 or duration > 5:
+        raise HTTPException(status_code=400, detail="duration deve ficar entre 1 e 5 segundos")
     if fps < 12 or fps > 60:
         raise HTTPException(status_code=400, detail="fps deve ficar entre 12 e 60")
     if width < 256 or height < 256 or width > 1920 or height > 1920:

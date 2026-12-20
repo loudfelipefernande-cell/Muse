@@ -12,7 +12,7 @@
     <header>
       <div>
         <p class="eyebrow">MUSE / LOCAL AI STUDIO</p>
-        <h1>Gere vídeos a partir de fotos</h1>
+        <h1>Gere vídeos com IA de verdade</h1>
       </div>
       <span id="status" class="status">Verificando...</span>
     </header>
@@ -36,10 +36,10 @@
           <label>
             Motor
             <select name="engine">
-              <option value="auto">Automático</option>
-              <option value="motion">Movimento local</option>
+              <option value="wan">Wan I2V (IA real)</option>
+              <option value="comfyui">ComfyUI (workflow real)</option>
               <option value="liveportrait">LivePortrait</option>
-              <option value="comfyui">ComfyUI</option>
+              <option value="camera">Zoom de câmera (sem IA)</option>
             </select>
           </label>
           <label>
@@ -59,7 +59,7 @@
 
         <div class="row">
           <label>Duração
-            <input name="duration" type="number" min="1" max="30" value="5">
+            <input name="duration" type="number" min="1" max="5" value="5">
           </label>
           <label>Formato
             <select id="format">
@@ -73,6 +73,7 @@
         <input type="hidden" name="height" value="1280">
 
         <button id="submit" type="submit">Gerar vídeo</button>
+        <p class="hint">Wan usa um modelo de vídeo open source, baixa os pesos na primeira geração e requer GPU NVIDIA.</p>
       </form>
 
       <section class="panel result">

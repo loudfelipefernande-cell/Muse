@@ -12,10 +12,13 @@ async function loadHealth() {
   try {
     const response = await fetch("/api/health");
     const data = await response.json();
-    const engines = ["movimento local"];
-    if (data.liveportrait) engines.push("LivePortrait");
-    if (data.comfyui) engines.push("ComfyUI");
-    status.textContent = engines.join(" · ");
+    if (!data.wan_dependencies) {
+      status.textContent = "Instale o motor Wan e PyTorch";
+    } else if (!data.cuda) {
+      status.textContent = "IA requer GPU NVIDIA/CUDA";
+    } else {
+      status.textContent = `GPU pronta: ${data.gpu}`;
+    }
   } catch {
     status.textContent = "API indisponível";
   }
@@ -47,7 +50,7 @@ form.addEventListener("submit", async (event) => {
   submit.textContent = "Gerando...";
   empty.style.display = "flex";
   empty.querySelector("strong").textContent = "Gerando seu vídeo...";
-  empty.querySelector("span").textContent = "Isso pode levar alguns segundos.";
+  empty.querySelector("span").textContent = "A primeira execução baixa o modelo; pode demorar.";
   video.style.display = "none";
   download.hidden = true;
 

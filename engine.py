@@ -1,14 +1,16 @@
 import json
+import math
 import os
 import subprocess
 import time
 import uuid
+from functools import lru_cache
 from pathlib import Path
 
 import httpx
 import imageio_ffmpeg
 import numpy as np
-from PIL import Image, ImageEnhance, ImageFilter
+from PIL import Image, ImageEnhance
 
 
 class GenerationError(RuntimeError):
@@ -92,6 +94,83 @@ def generate_motion_video(
     for frame_number in range(total_frames):
         writer.send(_motion_frame(base, frame_number, total_frames, motion).tobytes())
     writer.close()
+
+
+@lru_cache(maxsize=1)
+def _load_wan_pipeline():
+    try:
+        import torch
+        from diffusers import WanImageToVideoPipeline
+    except ImportError as exc:
+        raise GenerationError(
+            "Wan I2V nao esta instalado. Instale o PyTorch com suporte CUDA e "
+            "execute: pip install -r requirements-ai.txt"
+        ) from exc
+
+    if not torch.cuda.is_available():
+        raise GenerationError(
+            "Wan I2V requer GPU NVIDIA com CUDA. Verifique a instalacao do PyTorch/CUDA "
+            "ou configure um servidor ComfyUI com GPU."
+        )
+
+    dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+    model_id = os.getenv("WAN_MODEL_ID", "Wan-AI/Wan2.1-I2V-14B-480P-Diffusers")
+    try:
+        pipeline = WanImageToVideoPipeline.from_pretrained(
+            model_id,
+            torch_dtype=dtype,
+        )
+        pipeline.enable_model_cpu_offload()
+        pipeline.vae.enable_tiling()
+    except (OSError, RuntimeError, ValueError) as exc:
+        raise GenerationError(
+            f"Nao foi possivel carregar o modelo Wan ({model_id}): {exc}"
+        ) from exc
+    return pipeline
+
+
+def generate_wan_video(
+    image_path: Path,
+    output_path: Path,
+    prompt: str,
+    duration: int,
+    width: int,
+    height: int,
+    seed: int,
+) -> None:
+    pipeline = _load_wan_pipeline()
+    import torch
+    from diffusers.utils import export_to_video
+
+    image = Image.open(image_path).convert("RGB")
+
+    # Keep the requested aspect ratio while staying near the model's 480p pixel budget.
+    scale = min(1.0, math.sqrt((832 * 480) / (width * height)))
+    model_width = max(256, round(width * scale / 16) * 16)
+    model_height = max(256, round(height * scale / 16) * 16)
+    requested_frames = duration * 16
+    num_frames = max(17, ((requested_frames - 1) // 4) * 4 + 1)
+
+    try:
+        result = pipeline(
+            image=image,
+            prompt=prompt or "Subtle natural movement, cinematic camera motion.",
+            negative_prompt="blurry, distorted, low quality, unnatural motion, flicker",
+            height=model_height,
+            width=model_width,
+            num_frames=num_frames,
+            num_inference_steps=30,
+            guidance_scale=5.0,
+            generator=torch.Generator(device="cuda").manual_seed(seed),
+        )
+        export_to_video(result.frames[0], str(output_path), fps=16)
+    except torch.cuda.OutOfMemoryError as exc:
+        raise GenerationError(
+            "A GPU ficou sem memoria. Feche outros processos, reduza a resolucao "
+            "ou use uma GPU com mais VRAM."
+        ) from exc
+    except (OSError, RuntimeError, ValueError) as exc:
+        raise GenerationError(f"A geracao Wan falhou: {exc}") from exc
 
 
 def run_liveportrait(
@@ -218,7 +297,20 @@ def generate_video(
     output_path = output_dir / f"{job_id}.mp4"
     engine = engine.lower()
 
-    if engine in {"liveportrait", "auto"}:
+    if engine in {"wan", "auto"}:
+        generate_wan_video(
+            image_path=image_path,
+            output_path=output_path,
+            prompt=prompt,
+            duration=duration,
+            width=width,
+            height=height,
+            seed=int(job_id[:8], 16),
+        )
+        if output_path.is_file():
+            return output_path
+
+    if engine == "liveportrait":
         if driving_video is not None:
             if run_liveportrait(image_path, driving_video, output_path, prompt):
                 return output_path
@@ -231,16 +323,17 @@ def generate_video(
         raise GenerationError("LivePortrait precisa de um video de referencia")
     if engine == "comfyui":
         raise GenerationError("ComfyUI nao esta configurado")
-
-    generate_motion_video(
-        image_path=image_path,
-        output_path=output_path,
-        motion=motion,
-        duration=duration,
-        fps=fps,
-        width=width,
-        height=height,
-    )
-    if not output_path.is_file():
-        raise GenerationError("Nao foi possivel gerar o video")
-    return output_path
+    if engine == "camera":
+        generate_motion_video(
+            image_path=image_path,
+            output_path=output_path,
+            motion=motion,
+            duration=duration,
+            fps=fps,
+            width=width,
+            height=height,
+        )
+        return output_path
+    if engine in {"wan", "auto"}:
+        raise GenerationError("Nenhum motor real de geracao de video esta configurado")
+    raise GenerationError(f"Motor desconhecido: {engine}")
