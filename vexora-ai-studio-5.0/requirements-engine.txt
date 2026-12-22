@@ -1,0 +1,7 @@
+# VEXORA AI STUDIO 5.0 — o motor local usa SÓ a biblioteca padrão do Python.
+# Nada para instalar aqui.
+# As dependências de cada modelo de IA (torch, diffusers etc.) são instaladas
+# seguindo o README oficial de cada repositório, no ambiente do modelo:
+#   Wan 2.2:      https://github.com/Wan-Video/Wan2.2
+#   LTX-Video:    https://github.com/Lightricks/LTX-Video
+#   HunyuanVideo: https://github.com/Tencent-Hunyuan/HunyuanVideo

@@ -1,0 +1,86 @@
+{
+  "_comentario": "Configuração dos modelos de IA locais da VEXORA AI STUDIO 5.0. Edite os caminhos para onde você clonou cada repositório oficial e baixou os pesos. Caminhos relativos são resolvidos a partir da pasta do projeto. 'python' é o executável do ambiente onde as dependências daquele modelo estão instaladas (ex.: o python do conda/venv do modelo).",
+  "engine": {
+    "host": "127.0.0.1",
+    "outputs_dir": "outputs",
+    "port": 8765
+  },
+  "models": {
+    "hunyuan": {
+      "extra_args": [
+        "--flow-reverse",
+        "--use-cpu-offload"
+      ],
+      "infer_steps": 50,
+      "label": "HunyuanVideo",
+      "min_vram_gb": 45,
+      "modes": [
+        "text"
+      ],
+      "python": "python",
+      "repo_dir": "models/hunyuan/HunyuanVideo",
+      "weights_dir": "models/hunyuan/HunyuanVideo/ckpts"
+    },
+    "ltx": {
+      "extra_args": [],
+      "label": "LTX-Video 2B",
+      "min_vram_gb": 8,
+      "modes": [
+        "text",
+        "image"
+      ],
+      "python": "python",
+      "weights_dir": "models/ltx/LTX-Video"
+    },
+    "wan22": {
+      "extra_args": [
+        "--offload_model",
+        "True",
+        "--convert_model_dtype",
+        "--t5_cpu"
+      ],
+      "label": "Wan 2.2 TI2V-5B",
+      "min_vram_gb": 24,
+      "modes": [
+        "text",
+        "image"
+      ],
+      "python": "python",
+      "repo_dir": "models/wan22/Wan2.2",
+      "task": "ti2v-5B",
+      "weights_dir": "models/wan22/Wan2.2-TI2V-5B"
+    },
+    "ltx_kaggle": {
+      "label": "LTX-Video 2B (Kaggle GPU grátis)",
+      "backend": "kaggle",
+      "python": "python",
+      "modes": [
+        "text",
+        "image"
+      ],
+      "min_vram_gb": 0,
+      "extra_args": []
+    },
+    "kling": {
+      "label": "Kling (modelo fechado)",
+      "backend": "closed",
+      "modes": [
+        "text",
+        "image"
+      ],
+      "min_vram_gb": 0,
+      "detail": "Modelo fechado/proprietário: não dá para baixar, extrair nem rodar local, e não vem no ZIP. Só funciona pela conta/API oficial do Kling (paga, chave obtida no site oficial deles)."
+    },
+    "wan_kaggle": {
+      "label": "Wan 2.2 TI2V-5B (Kaggle GPU grátis)",
+      "backend": "kaggle",
+      "python": "python",
+      "modes": [
+        "text",
+        "image"
+      ],
+      "min_vram_gb": 0,
+      "extra_args": []
+    }
+  }
+}

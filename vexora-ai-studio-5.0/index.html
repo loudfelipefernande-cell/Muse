@@ -1,0 +1,434 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080d1c"><meta name="color-scheme" content="dark"><link rel="icon" href="data:,"><title>VEXORA AI STUDIO 5.0</title><style>
+:root{color-scheme:dark;--bg:#080d1c;--panel:#111a2e;--line:#263653;--muted:#94a3bd;--cyan:#5ee7f5;--purple:#9272ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b2850 0,transparent 48%),var(--bg);color:#f4f7ff;font-family:Inter,system-ui,Arial,sans-serif}.wrap{max-width:760px;margin:auto;padding:22px 17px 35px}header{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#5ee7f5,#7662ff);font-weight:1000;color:#08101d;font-size:19px}.brand h1{font-size:18px;letter-spacing:1.4px;margin:0}.brand h1 span,.hero h2 span{color:var(--cyan)}.brand p{font-size:9px;letter-spacing:2px;color:var(--muted);margin:4px 0 0}.offline{margin-left:auto;color:#82f5c0;border:1px solid #285e53;background:#102b2b;padding:8px 10px;border-radius:20px;font-size:9px;letter-spacing:1px;white-space:nowrap}.offline.bad{color:#ff9b9b;border-color:#663b48;background:#2a1721}.hero{padding:38px 3px 25px}.hero small,.section-head span{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:800}.hero h2{font-size:clamp(30px,7vw,46px);line-height:1.04;letter-spacing:-1.5px;margin:10px 0}.hero p{color:var(--muted);font-size:13px;line-height:1.6;max-width:500px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 12px}.section-head h3{font-size:11px;letter-spacing:1.5px;margin:0}.section-head span{font-size:9px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:9px}.mode{min-width:0;min-height:36px;text-align:left;background:#10182b;border:1px solid var(--line);border-radius:15px;padding:14px;color:white;display:flex;flex-direction:column;gap:8px;cursor:pointer;font-family:inherit}.mode.active{border-color:var(--cyan);background:linear-gradient(155deg,#152a40,#11182b)}.mode i{font-style:normal;color:var(--cyan);font-size:21px}.mode b{font-size:10px;letter-spacing:.7px}.mode small{font-size:10px;color:var(--muted);line-height:1.4}.panel{margin-top:18px;background:linear-gradient(155deg,#121d34,#0e1628);border:1px solid var(--line);border-radius:20px;padding:17px 15px}.panel .section-head{margin-top:0;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:1px;font-weight:800;color:#dce7ff;margin:15px 0 9px}output{color:var(--cyan);font-size:11px}textarea{width:100%;resize:vertical;min-height:82px;background:#090f1e;border:1px solid #2a3a59;border-radius:11px;padding:12px;color:white;font:13px/1.5 inherit;outline:none}textarea:focus{border-color:var(--cyan)}textarea::placeholder{color:#64728d}.hint{display:flex;justify-content:space-between;gap:8px;color:#7787a5;font-size:9px;margin-top:6px}.styles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.style{min-height:38px;background:#0b1323;border:1px solid #293957;border-radius:10px;padding:10px 5px;color:#dce7ff;font-size:10px;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;font-family:inherit}.style.selected{border-color:var(--purple);background:#201b3d}.swatch{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}.swatch.cinema{background:#55eaff}.swatch.cartoon{background:#ffb84d}.swatch.anime{background:#ff6ca8}.swatch.space{background:#a18aff}.swatch.sunset{background:#ff718c}.swatch.horror{background:#9bff62}.two{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:16px}input[type=range]{width:100%;accent-color:var(--cyan);min-height:36px}.range{display:flex;justify-content:space-between;color:#7888a5;font-size:9px;margin-top:2px}.formats{display:flex;gap:5px}.choice{flex:1;min-height:38px;padding:11px 2px;border-radius:8px;background:#0b1323;border:1px solid #293957;color:#c6d2e8;font-size:10px;cursor:pointer;font-family:inherit}.choice.selected{border-color:var(--cyan);color:var(--cyan);background:#102638}.info{font-size:10px;line-height:1.55;color:#9eacc5;background:#0b1425;border:1px solid #263653;border-radius:10px;padding:11px;margin:18px 0 12px}.generate{width:100%;border:0;border-radius:12px;padding:16px;background:linear-gradient(100deg,#5ee7f5,#8a78ff);color:#07101e;font-weight:1000;font-size:12px;letter-spacing:1px;cursor:pointer;font-family:inherit}.generate:disabled{opacity:.55}.status{text-align:center;color:#a5b3cc;font-size:11px;min-height:17px}.result video,.result canvas{width:100%;max-height:520px;object-fit:contain;border-radius:12px;background:#05070c;margin-top:8px;display:block}.result a{display:block;text-align:center;color:var(--cyan);padding:14px 12px;text-decoration:none;font-weight:800;font-size:12px;min-height:36px}.imageArea{margin-top:12px}.imageArea input{width:100%;background:#0b1323;padding:10px;border:1px dashed #3c5075;border-radius:10px;color:#cbd7ec;font-size:11px;min-height:44px}.imagePreview{margin-top:9px;min-height:90px;border:1px dashed #344766;border-radius:10px;display:grid;place-items:center;color:#71819e;font-size:10px;overflow:hidden;padding:8px;text-align:center}.imagePreview img{max-width:100%;max-height:300px;object-fit:contain}.hidden{display:none!important}.micro{color:#8796b0;font-size:10px;line-height:1.5}.historyItem,.engineRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #263653}.historyItem:last-child,.engineRow:last-of-type{border:0}.historyItem b,.engineRow b{display:block;font-size:11px;line-height:1.4;overflow-wrap:anywhere}.historyItem small,.engineRow small{display:block;color:#8493ad;font-size:9px;margin-top:4px}.historyItem a{color:var(--cyan);text-decoration:none;font-size:10px;font-weight:800;white-space:nowrap;padding:12px 4px;min-height:36px;display:inline-flex;align-items:center}.engineRow em{font-style:normal;font-size:8px;font-weight:900;white-space:nowrap;text-align:right}.ready{color:#82f5c0}.pending{color:#f5c978}.textButton{border:0;background:transparent;color:#8fa1c0;font-size:9px;letter-spacing:1px;padding:11px 4px;min-height:36px;cursor:pointer;font-family:inherit}.enginesPanel .micro{margin-bottom:0}.historyPanel{margin-top:14px}footer{text-align:center;color:#65738e;font-size:9px;letter-spacing:1.2px;margin:22px 0 0}@media(max-width:430px){.wrap{padding:17px 12px 28px}.two{gap:10px}.mode{padding:11px}.styles{grid-template-columns:repeat(3,1fr)}.brand h1{font-size:15px}.offline{padding:7px 8px}}
+
+/* Ação principal sempre visível em telas de celular */
+@media(max-width:760px){
+body{padding-bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#generate.generate{position:fixed;left:50%;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);width:min(calc(100% - 24px),720px);z-index:100;box-shadow:0 8px 30px #000b,0 0 22px #5ee7f544;border:1px solid #c7faff;min-height:54px}
+#generate.generate:active{transform:translateX(-50%) scale(.985)}
+}
+
+.models{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.model{min-width:0;min-height:36px;text-align:left;background:#10182b;border:1px solid var(--line);border-radius:15px;padding:13px;color:white;display:flex;flex-direction:column;gap:6px;cursor:pointer;font-family:inherit}
+.model.active{border-color:var(--cyan);background:linear-gradient(155deg,#152a40,#11182b)}
+.model b{font-size:11px;letter-spacing:.5px}
+.model small{font-size:10px;color:var(--muted);line-height:1.4}
+.model em{font-style:normal;font-size:8px;font-weight:900;letter-spacing:.6px}
+.model em.ready{color:#82f5c0}.model em.pending{color:#f5c978}.model em.off{color:#ff9b9b}
+.modelStatus{margin-top:10px;font-size:10px;line-height:1.6;color:#9eacc5;background:#0b1425;border:1px solid #263653;border-radius:10px;padding:11px;white-space:pre-line;overflow-wrap:anywhere}
+.progressWrap{height:8px;background:#0b1323;border:1px solid #263653;border-radius:99px;overflow:hidden;margin:10px 0 4px;display:none}
+.progressWrap i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5ee7f5,#8a78ff);transition:width .4s}
+.connectPanel{margin-top:10px;background:#0b1425;border:1px solid #263653;border-radius:12px;padding:12px}
+.connectPanel h4{margin:0 0 6px;font-size:11px;letter-spacing:1px}
+.connectPanel p{margin:0 0 10px;font-size:10px;line-height:1.55;color:#9eacc5}
+.connectPanel a{color:var(--cyan)}
+.connectRow{display:flex;gap:7px;flex-wrap:wrap}
+.connectRow input{flex:1 1 150px;min-width:0;background:#090f1e;border:1px solid #2a3a59;border-radius:9px;padding:11px;color:white;font-size:12px;outline:none;min-height:42px}
+.connectRow input:focus{border-color:var(--cyan)}
+.connectBtn{border:0;border-radius:9px;padding:11px 14px;background:linear-gradient(100deg,#5ee7f5,#8a78ff);color:#07101e;font-weight:900;font-size:11px;cursor:pointer;font-family:inherit;min-height:42px}
+.disconnectBtn{border:1px solid #663b48;background:#2a1721;color:#ff9b9b;border-radius:9px;padding:11px 12px;font-size:11px;cursor:pointer;font-family:inherit;min-height:42px}
+.connectState{margin-top:9px;font-size:10px;line-height:1.5;color:#a5b3cc}
+.refreshBtn{border:1px solid #263653;background:#0b1323;color:#c6d2e8;border-radius:8px;padding:8px 10px;font-size:9px;letter-spacing:1px;cursor:pointer;font-family:inherit;min-height:36px}
+</style></head><body><main class="wrap">
+<header><div class="logo">VX</div><div class="brand"><h1>VEXORA <span>AI STUDIO</span></h1><p>LOCAL VIDEO STUDIO · 5.0</p></div><b class="offline" id="agentState">○ MUS NÃO CONECTADO</b><b class="offline" id="serverState">● VERIFICANDO</b></header>
+<section class="hero"><small>SEU ESTÚDIO CRIATIVO</small><h2>Suas ideias.<br><span>Em movimento.</span></h2><p>Crie animações MP4 localmente, gere IA de verdade na GPU grátis do seu Kaggle (LTX-Video) ou com modelos instalados no seu PC (Wan 2.2, LTX-Video, HunyuanVideo). Sem API paga.</p></section>
+<div class="section-head"><h3>01 / MODELO DE GERAÇÃO</h3><button class="refreshBtn" id="refreshEngine" type="button">↻ VERIFICAR MOTOR</button></div>
+<div class="models" id="models">
+<button class="model active" data-model="procedural"><b>✦ Procedural local</b><small>Animação no navegador, sem GPU</small><em class="ready">DISPONÍVEL</em></button>
+<button class="model" data-model="ltx_kaggle"><b>☁ LTX-Video (Kaggle GPU grátis)</b><small>IA de verdade na GPU grátis da sua conta Kaggle · demora minutos</small><em class="pending" data-model-status="ltx_kaggle">VERIFICANDO MOTOR…</em></button>
+<button class="model" data-model="wan_kaggle"><b>☁ Wan 2.2 (Kaggle GPU grátis)</b><small>IA de verdade na GPU grátis da sua conta Kaggle · demora minutos</small><em class="pending" data-model-status="wan_kaggle">VERIFICANDO MOTOR…</em></button>
+<button class="model" data-model="wan22"><b>Wan 2.2 TI2V-5B</b><small>IA texto e imagem → vídeo 720p</small><em class="pending" data-model-status="wan22">VERIFICANDO MOTOR…</em></button>
+<button class="model" data-model="ltx"><b>LTX-Video 2B</b><small>IA texto e imagem → vídeo</small><em class="pending" data-model-status="ltx">VERIFICANDO MOTOR…</em></button>
+<button class="model" data-model="kling"><b>Kling</b><small>Modelo fechado — só via conta/API oficial do Kling</small><em class="pending" data-model-status="kling">FECHADO</em></button>
+<button class="model" data-model="hunyuan"><b>HunyuanVideo</b><small>IA texto → vídeo (sem imagem)</small><em class="pending" data-model-status="hunyuan">VERIFICANDO MOTOR…</em></button>
+</div>
+<div class="modelStatus" id="modelStatus">Procedural local pronto: gera no navegador, sem motor e sem GPU. Para IA de verdade, ligue o motor local (start-engine) e toque em VERIFICAR MOTOR.</div>
+<div class="connectPanel" id="connectPanel">
+<h4>🔌 CONECTAR KAGGLE — GPU GRÁTIS</h4>
+<p>Pra gerar IA de verdade sem GPU no seu PC: conecte sua conta Kaggle. Pegue o token em <a href="https://www.kaggle.com/settings" target="_blank" rel="noopener">kaggle.com/settings</a> → <b>API</b> → <b>Create New Token</b>, e cole aqui. O token fica guardado <b>só no motor local</b> do seu PC (nunca nesta página, nunca no ZIP) e a geração roda num kernel privado da sua conta, usando a cota grátis de GPU (~30h/semana, Tesla T4). Demora alguns minutos por vídeo.</p>
+<div class="connectRow">
+<input id="kaggleUser" type="text" placeholder="Usuário do Kaggle" autocomplete="off">
+<input id="kaggleToken" type="password" placeholder="Token (KGAT_...)" autocomplete="off">
+<button class="connectBtn" id="connectKaggle" type="button">CONECTAR E TESTAR</button>
+<button class="disconnectBtn hidden" id="disconnectKaggle" type="button">DESCONECTAR</button>
+</div>
+<div class="connectState" id="connectState">Verificando conexão…</div>
+</div>
+<div class="section-head"><h3>02 / MODO DE CRIAÇÃO</h3><span>ESCOLHA UM</span></div><div class="modes"><button class="mode active" data-mode="text"><i>✦</i><b>TEXTO → VÍDEO</b><small>Animação procedural a partir da ideia</small></button><button class="mode" data-mode="image"><i>▧</i><b>IMAGEM → VÍDEO</b><small>Movimento de câmera na sua imagem</small></button></div>
+<section class="panel"><div class="section-head"><h3>03 / CONTEÚDO</h3><span id="modeTag">TEXT TO VIDEO</span></div><label for="prompt">DESCREVA SUA CENA</label><textarea id="prompt" maxlength="180" placeholder="Ex.: Um robô explorando uma cidade futurista durante uma tempestade..."></textarea><div class="hint"><span id="promptHint">A ideia vira título e tema da animação.</span><span id="count">0/180</span></div>
+<div id="imageArea" class="imageArea hidden"><label for="imageFile">ENVIE UMA IMAGEM</label><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp"><div id="imagePreview" class="imagePreview">Prévia da imagem aparecerá aqui</div><p class="micro">PNG, JPG ou WEBP · até 8 MB. O efeito faz zoom suave local; não inventa novos elementos com IA.</p></div>
+<label>ESTILO VISUAL</label><div class="styles"><button class="style selected" data-style="cinema"><b class="swatch cinema"></b>Cinema</button><button class="style" data-style="cartoon"><b class="swatch cartoon"></b>Cartoon</button><button class="style" data-style="anime"><b class="swatch anime"></b>Anime</button><button class="style" data-style="space"><b class="swatch space"></b>Espaço</button><button class="style" data-style="sunset"><b class="swatch sunset"></b>Sunset</button><button class="style" data-style="horror"><b class="swatch horror"></b>Dark</button></div>
+<div class="two"><div><label for="duration">DURAÇÃO <output id="durationOut">8s</output></label><input id="duration" type="range" min="3" max="30" value="8"><div class="range"><span>3s</span><span>30s</span></div></div><div><label>FORMATO</label><div class="formats"><button class="choice selected" data-format="9:16">9:16</button><button class="choice" data-format="16:9">16:9</button><button class="choice" data-format="1:1">1:1</button></div></div></div>
+<div class="info" id="engineInfo">Motor local pronto. A geração usa o navegador e não envia seus arquivos para a internet.</div><button id="generate" class="generate">✦ GERAR VÍDEO MP4</button><div class="progressWrap" id="progressWrap"><i id="progressBar"></i></div><p id="status" class="status">Aguardando sua ideia.</p><div id="result" class="result"></div></section>
+<section class="panel historyPanel"><div class="section-head"><h3>04 / SEUS PROJETOS</h3><button id="clearHistory" class="textButton">LIMPAR HISTÓRICO</button></div><div id="history" class="history"><p class="micro">Seus vídeos gerados aparecerão aqui.</p></div></section>
+<section class="panel enginesPanel"><div class="section-head"><h3>05 / MOTORES OPEN-SOURCE</h3><span>STATUS REAL</span></div>
+<div class="engineRow"><div><b>Motor procedural</b><small>Renderização local no navegador</small></div><em class="ready">DISPONÍVEL</em></div>
+<div class="engineRow"><div><b>Motor local de IA</b><small id="engineDetail">127.0.0.1:8765 — verificando…</small></div><em class="pending" id="engineState">VERIFICANDO</em></div>
+<div class="engineRow"><div><b>LTX-Video (Kaggle GPU grátis)</b><small>Kernel privado na sua conta Kaggle · cota ~30h/semana</small></div><em class="pending" data-model-status="ltx_kaggle">—</em></div>
+<div class="engineRow"><div><b>Wan 2.2 (Kaggle GPU grátis)</b><small>Kernel privado na sua conta Kaggle · cota ~30h/semana</small></div><em class="pending" data-model-status="wan_kaggle">—</em></div>
+<div class="engineRow"><div><b>Wan 2.2 TI2V-5B local</b><small>Precisa GPU ≥24GB VRAM + pesos locais</small></div><em class="pending" data-model-status="wan22">—</em></div>
+<div class="engineRow"><div><b>LTX-Video 2B</b><small>Precisa GPU ≥8GB VRAM + pesos locais</small></div><em class="pending" data-model-status="ltx">—</em></div>
+<div class="engineRow"><div><b>HunyuanVideo</b><small>Não roda na GPU grátis (15GB) · precisa GPU ≥45GB VRAM + pesos locais · só texto</small></div><em class="pending" data-model-status="hunyuan">—</em></div>
+<p class="micro">Nenhum modelo de IA vem escondido neste projeto e nenhum é simulado. O motor local detecta de verdade GPU, repositório, pesos e pacotes instalados; se faltar algo, ele mostra exatamente o que falta. Instalação passo a passo no README.md e em models/README.md.</p></section>
+<section class="panel"><div class="section-head"><h3>06 / RECURSOS MODELSTUDIO</h3><span>LINKS · STATUS HONESTO</span></div><div class="engineRow"><div><b><a href="https://github.com/modelstudioai/cli" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">ModelStudio CLI (Bailian/DashScope)</a></b><small>CLI oficial da Alibaba p/ agentes chamarem modelos Model Studio · Apache-2.0</small></div><em class="pending">PRECISA CHAVE MODEL STUDIO (PAGA)</em></div><div class="engineRow"><div><b><a href="https://github.com/modelstudioai/skills" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">ModelStudio Skills</a></b><small>Skills de agente p/ Model Studio (recomendar modelo, docs, preços) · Apache-2.0</small></div><em class="pending">PRECISA CHAVE MODEL STUDIO (PAGA)</em></div><div class="engineRow"><div><b><a href="https://github.com/modelstudioai/OpenAgentPack" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">OpenAgentPack</a></b><small>Gerenciar/migrar agentes de nuvem com Git+YAML (IaC) · Apache-2.0</small></div><em class="pending">CÓDIGO ABERTO; AGENTES NA NUVEM PEDEM CONTA/CHAVE</em></div><div class="engineRow"><div><b><a href="https://github.com/modelstudioai/openwork" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">OpenWork</a></b><small>App desktop local-first p/ fluxos de agente de IA · Apache-2.0</small></div><em class="pending">APP ABERTO; MODELOS PEDEM CHAVE</em></div><div class="engineRow"><div><b><a href="https://github.com/modelstudioai/livetranslatedemo" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">LiveTranslate Demo</a></b><small>Demo de tradução ao vivo qwen3.5-livetranslate no navegador · sem licença declarada</small></div><em class="pending">PRECISA CHAVE DASHSCOPE (PAGA)</em></div><div class="engineRow"><div><b><a href="https://github.com/modelstudioai/awesome-happyhorse-prompts" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">awesome-happyhorse-prompts</a></b><small>Link pedido pelo Fel · -</small></div><em class="pending">REPO NÃO ENCONTRADO NA ORG (404 EM 2026-12-21)</em></div><div class="engineRow"><div><b><a href="https://github.com/modelstudioai/modelstudioai.github.io" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">ModelStudio Site</a></b><small>Site oficial Model Studio AI · sem licença declarada</small></div><em class="pending">SÓ SITE/DOCUMENTAÇÃO</em></div><div class="engineRow"><div><b><a href="https://github.com/modelstudioai/blog" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">ModelStudio Blog</a></b><small>Artigos e estudos de caso · sem licença declarada</small></div><em class="pending">SÓ LEITURA</em></div><div class="engineRow"><div><b><a href="https://github.com/modelstudioai/.github" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">modelstudioai/.github</a></b><small>Perfil/config da organização no GitHub · -</small></div><em class="pending">SÓ PERFIL DA ORG</em></div><div class="engineRow"><div><b><a href="https://github.com/orgs/modelstudioai/repositories" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">Todos os repos ModelStudio</a></b><small>Lista completa da organização · -</small></div><em class="pending">SÓ LISTA</em></div><p class="micro">Model Studio é a plataforma de IA da Alibaba (DashScope/Bailian). Os repos são abertos, mas usar os modelos deles exige chave de API da Alibaba, que é paga — nada aqui está conectado nem é grátis. A VEXORA continua gerando grátis pelo Kaggle (LTX/Wan) e pelo procedural.</p></section>
+<footer>VEXORA AI STUDIO 5.0 · LOCAL · SEM API EXTERNA</footer></main>
+<script>
+const $=id=>document.getElementById(id);
+let mode='text',style='cinema',format='9:16',imageData='',imageEl=null,generating=false;
+const historyItems=[];
+const palettes={cinema:{bg:'#101827',a:'#4de1ff',b:'#9a78ff',c:'#ffc857'},cartoon:{bg:'#142a45',a:'#ffc857',b:'#ff6685',c:'#63e6be'},anime:{bg:'#17142d',a:'#ff6ca8',b:'#7b8cff',c:'#ffdf7e'},space:{bg:'#070b25',a:'#9b8cff',b:'#4deeea',c:'#ff83b5'},sunset:{bg:'#321b3b',a:'#ff8a5b',b:'#ff5e8a',c:'#ffd36e'},horror:{bg:'#100d12',a:'#9bff62',b:'#9d253f',c:'#bab4c8'}};
+function dimensions(f){return f==='16:9'?[1280,720]:f==='1:1'?[720,720]:[720,1280];}
+function clamp(v,min,max){return Math.max(min,Math.min(max,v));}
+function fitTextSize(text,width,maxSize){const chars=Math.max(1,text.length);return Math.max(1,Math.min(maxSize,Math.floor((width-48)/(chars*1.1))));}
+function clean(s,n){return String(s||'').replace(/\s+/g,' ').trim().slice(0,n||180);}
+
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;$('imageArea').classList.toggle('hidden',mode!=='image');$('modeTag').textContent=mode==='image'?'IMAGE TO VIDEO':'TEXT TO VIDEO';$('promptHint').textContent=mode==='image'?'O texto será aplicado como título sobre a imagem.':'A ideia vira título e tema da animação.';$('generate').textContent=mode==='image'?'▧ ANIMAR IMAGEM MP4':'✦ GERAR VÍDEO MP4';}));
+document.querySelectorAll('.style').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.style').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');style=b.dataset.style;}));
+document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');format=b.dataset.format;}));
+$('duration').addEventListener('input',()=>$('durationOut').textContent=$('duration').value+'s');
+$('prompt').addEventListener('input',()=>$('count').textContent=$('prompt').value.length+'/180');
+$('imageFile').addEventListener('change',()=>{const f=$('imageFile').files[0];if(!f){imageData='';imageEl=null;return;}
+  if(!/^image\/(png|jpeg|webp)$/.test(f.type)){$('status').textContent='Imagem inválida. Use PNG, JPG ou WEBP.';$('imageFile').value='';return;}
+  if(f.size>8*1024*1024){$('status').textContent='Imagem acima de 8 MB.';$('imageFile').value='';return;}
+  const r=new FileReader();r.onload=()=>{imageData=r.result;const im=new Image();im.onload=()=>{imageEl=im;$('imagePreview').innerHTML='';const prev=document.createElement('img');prev.src=imageData;prev.alt='Prévia da imagem enviada';$('imagePreview').append(prev);};im.onerror=()=>{$('status').textContent='Imagem inválida. Use PNG, JPG ou WEBP.';imageData='';imageEl=null;};im.src=imageData;};r.readAsDataURL(f);});
+
+function loadHistory(){$('history').innerHTML='';if(!historyItems.length){$('history').innerHTML='<p class="micro">Seus vídeos gerados aparecerão aqui.</p>';return;}
+  historyItems.forEach(v=>{const row=document.createElement('div');row.className='historyItem';const info=document.createElement('div');const name=document.createElement('b');name.textContent=v.prompt||'Vídeo sem título';const meta=document.createElement('small');meta.textContent=v.duration+'s · '+v.format+' · '+(v.mode==='image'?'Imagem':'Texto')+(v.modelLabel?' · '+v.modelLabel:'');info.append(name,meta);const a=document.createElement('a');a.href=v.url;a.download=v.filename;a.textContent='BAIXAR';row.append(info,a);$('history').append(row);});}
+
+let clearArmed=false,clearTimer=null;
+$('clearHistory').addEventListener('click',()=>{
+  if(!historyItems.length)return;
+  if(!clearArmed){clearArmed=true;$('clearHistory').textContent='CONFIRMAR LIMPEZA?';clearTimer=setTimeout(()=>{clearArmed=false;$('clearHistory').textContent='LIMPAR HISTÓRICO';},3500);return;}
+  clearTimeout(clearTimer);clearArmed=false;$('clearHistory').textContent='LIMPAR HISTÓRICO';
+  historyItems.forEach(v=>{try{URL.revokeObjectURL(v.url);}catch(e){}});
+  historyItems.length=0;loadHistory();});
+
+function drawText(ctx,text,size,y,w){
+  if(!text)return;
+  const safe=fitTextSize(text,w,size);
+  ctx.save();
+  ctx.font=safe+'px Arial, sans-serif';
+  ctx.textAlign='center';ctx.textBaseline='top';
+  const tw=ctx.measureText(text).width;
+  ctx.fillStyle='rgba(0,0,0,0.42)';
+  ctx.fillRect((w-tw)/2-8,y-8,tw+16,safe+16);
+  ctx.shadowColor='rgba(0,0,0,0.7)';ctx.shadowOffsetX=2;ctx.shadowOffsetY=3;
+  ctx.fillStyle='#ffffff';
+  ctx.fillText(text,w/2,y);
+  ctx.restore();
+}
+function drawBrand(ctx,w,h){
+  ctx.save();
+  ctx.font='700 '+Math.max(16,Math.floor(w/34))+'px Arial, sans-serif';
+  ctx.textAlign='center';ctx.textBaseline='bottom';
+  ctx.shadowColor='rgba(0,0,0,0.7)';ctx.shadowOffsetX=2;ctx.shadowOffsetY=2;
+  ctx.fillStyle='rgba(255,255,255,0.85)';
+  ctx.fillText('VEXORA AI STUDIO 5.0',w/2,h-Math.floor(h*0.03));
+  ctx.restore();
+}
+function drawFrame(ctx,w,h,t,duration,prompt){
+  const p=palettes[style]||palettes.cinema;
+  const words=prompt.split(' ').filter(Boolean);
+  const title=words.slice(0,7).join(' ').toUpperCase();
+  if(mode==='image'&&imageEl){
+    const zoom=Math.min(1+0.18*(t/duration),1.18);
+    const scale=Math.max(w/imageEl.naturalWidth,h/imageEl.naturalHeight)*zoom;
+    const dw=imageEl.naturalWidth*scale,dh=imageEl.naturalHeight*scale;
+    const panX=Math.sin(t*0.5)*w*0.012,panY=Math.cos(t*0.4)*h*0.008;
+    ctx.fillStyle='#05070c';ctx.fillRect(0,0,w,h);
+    ctx.drawImage(imageEl,(w-dw)/2+panX,(h-dh)/2+panY,dw,dh);
+    const fsiz=Math.max(24,Math.min(48,Math.floor(w/16)));
+    drawText(ctx,title,fsiz,h*0.09,w);
+  }else{
+    ctx.fillStyle=p.bg;ctx.fillRect(0,0,w,h);
+    const s1=w*0.22,s2=w*0.17;
+    ctx.fillStyle=p.a;
+    ctx.fillRect((t*190)%(w-s1),clamp(h*0.24+Math.sin(t*1.7)*h*0.025,0,h-s1),s1,s1);
+    ctx.fillStyle=p.b;
+    ctx.fillRect((w-s2)-((t*245)%(w-s2)),clamp(h*0.48+Math.cos(t*1.3)*h*0.04,0,h-s2),s2,s2);
+    ctx.fillStyle=p.c;
+    ctx.fillRect(w/2-45,clamp(h*0.7-Math.abs(Math.sin(t*2.4))*h*0.12,0,h-90),90,90);
+    ctx.fillStyle='rgba(255,255,255,0.18)';ctx.fillRect(0,h*0.91,w,5);
+    ctx.fillStyle=p.a;ctx.fillRect(0,h*0.91,clamp(w*t/duration,1,w),5);
+    const fsiz=Math.max(22,Math.min(48,Math.floor(w/16)));
+    drawText(ctx,title,fsiz,h*0.12,w);
+    drawText(ctx,words.slice(0,10).join(' ').toUpperCase()||'UMA NOVA HISTORIA',Math.max(18,Math.floor(fsiz*0.58)),h*0.19,w);
+  }
+  drawBrand(ctx,w,h);
+}
+function pickMimes(){
+  if(typeof MediaRecorder==='undefined')return null;
+  const candidates=['video/mp4;codecs=avc1.640028','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+  const supported=candidates.filter(m=>{try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;}});
+  const attempts=[];
+  const mp4=supported.find(m=>m.indexOf('mp4')>-1);
+  const webm=supported.find(m=>m.indexOf('webm')>-1);
+  if(mp4)attempts.push(mp4);
+  if(webm)attempts.push(webm);
+  return attempts.length?attempts:[''];
+}
+
+async function proceduralGenerate(){
+  if(generating)return;
+  if(mode==='image'&&!imageData){$('status').textContent='Escolha uma imagem primeiro.';return;}
+  if(mode==='text'&&!$('prompt').value.trim()){$('status').textContent='Escreva uma ideia primeiro.';return;}
+  const mimes=pickMimes();
+  if(mimes===null||!HTMLCanvasElement.prototype.captureStream){$('status').textContent='Erro: este navegador não suporta gravação de vídeo.';return;}
+  generating=true;$('generate').disabled=true;$('result').innerHTML='';
+  const duration=Math.max(3,Math.min(30,Number($('duration').value)||8));
+  const dims=dimensions(format),w=dims[0],h=dims[1];
+  const prompt=clean($('prompt').value,180)||'Uma aventura extraordinaria';
+  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+  canvas.setAttribute('aria-label','Prévia da renderização');
+  $('result').append(canvas);
+  const ctx=canvas.getContext('2d');
+  drawFrame(ctx,w,h,0,duration,prompt);
+  async function recordOnce(mime){
+    const stream=canvas.captureStream(0);
+    const track=stream.getVideoTracks()[0];
+    const manual=!!(track&&track.requestFrame);
+    const options={videoBitsPerSecond:5000000};
+    if(mime)options.mimeType=mime;
+    const recorder=new MediaRecorder(stream,options);
+    const chunks=[];
+    recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+    const stopped=new Promise((resolve,reject)=>{recorder.onstop=resolve;recorder.onerror=e=>reject((e&&e.error)||new Error('Falha na geração'));});
+    drawFrame(ctx,w,h,0,duration,prompt);
+    recorder.start(250);
+    if(manual)track.requestFrame();
+    const start=performance.now();
+    await new Promise(resolve=>{
+      function tick(now){
+        const t=(now-start)/1000;
+        if(t>=duration){drawFrame(ctx,w,h,duration,duration,prompt);if(manual)track.requestFrame();resolve();return;}
+        drawFrame(ctx,w,h,t,duration,prompt);
+        if(manual)track.requestFrame();
+        $('status').textContent='Renderizando no aparelho… '+Math.floor(t/duration*100)+'%';
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+    await new Promise(r=>setTimeout(r,350));
+    if(recorder.state!=='inactive')recorder.stop();
+    await stopped;
+    const type=(recorder.mimeType||mime||'video/webm').split(';')[0];
+    return{blob:new Blob(chunks,{type:type}),type:type};
+  }
+  try{
+    let recorded=null,lastError=null;
+    for(const mime of mimes){
+      try{
+        const attempt=await recordOnce(mime);
+        if(attempt.blob.size){recorded=attempt;break;}
+        lastError=new Error('Falha na geração');
+      }catch(e){lastError=e;}
+    }
+    if(!recorded)throw lastError||new Error('Falha na geração');
+    const blob=recorded.blob;
+    const ext=recorded.type.indexOf('mp4')>-1?'mp4':'webm';
+    const url=URL.createObjectURL(blob);
+    const filename='vexora-'+Date.now()+'-'+Math.random().toString(16).slice(2,8)+'.'+ext;
+    $('status').textContent='Vídeo criado com sucesso!';
+    $('result').innerHTML='';
+    const v=document.createElement('video');v.controls=true;v.playsInline=true;v.src=url;
+    const a=document.createElement('a');a.href=url;a.download=filename;a.textContent='⬇ BAIXAR VÍDEO '+ext.toUpperCase();
+    $('result').append(v,a);
+    historyItems.unshift({url:url,filename:filename,prompt:prompt,duration:duration,format:format,mode:mode});
+    if(historyItems.length>30){const old=historyItems.pop();try{URL.revokeObjectURL(old.url);}catch(e){}}
+    loadHistory();
+  }catch(e){
+    $('status').textContent='Erro: '+(e&&e.message?e.message:'Falha na geração');
+  }finally{
+    generating=false;$('generate').disabled=false;
+  }
+}
+
+(function(){
+  const ok=typeof MediaRecorder!=='undefined'&&!!HTMLCanvasElement.prototype.captureStream;
+  $('serverState').textContent=ok?'● MOTOR ONLINE':'● MOTOR AUSENTE';
+  $('serverState').classList.toggle('bad',!ok);
+  if(!ok)$('engineInfo').textContent='Motor local indisponível neste navegador. A geração precisa de suporte a gravação de vídeo e não envia seus arquivos para a internet.';
+  loadHistory();
+})();
+
+/* ===== VEXORA 5.0: modelos de IA locais via motor (127.0.0.1:8765) ===== */
+const ENGINE='http://127.0.0.1:8765';
+let selectedModel='procedural',engineStatus=null,engineOnline=false;
+const MODEL_LABELS={procedural:'Procedural local',ltx_kaggle:'LTX-Video (Kaggle GPU grátis)',wan_kaggle:'Wan 2.2 (Kaggle GPU grátis)',wan22:'Wan 2.2 TI2V-5B',ltx:'LTX-Video 2B',hunyuan:'HunyuanVideo',kling:'Kling'};
+
+function setModelBadges(){
+  document.querySelectorAll('[data-model-status]').forEach(el=>{
+    const key=el.getAttribute('data-model-status');
+    if(!engineOnline){el.textContent='MOTOR OFFLINE';el.className='off';return;}
+    const m=engineStatus&&engineStatus.models?engineStatus.models[key]:null;
+    if(!m){el.textContent='—';el.className='pending';return;}
+    el.textContent=m.ready?'PRONTO ✓':(m.backend==='closed'?'MODELO FECHADO':'FALTA INSTALAR');
+    el.className=m.ready?'ready':'pending';
+  });
+}
+function describeModel(){
+  const box=$('modelStatus');
+  if(selectedModel==='procedural'){
+    box.textContent='Procedural local pronto: gera no navegador, sem motor e sem GPU.';
+    return;
+  }
+  const label=MODEL_LABELS[selectedModel];
+  if(!engineOnline){
+    box.textContent=label+': motor local desligado.\nLigue com start-engine.bat (Windows) ou ./start-engine.sh (Linux/Termux) na pasta do projeto, deixe a janela aberta e toque em VERIFICAR MOTOR.';
+    return;
+  }
+  const m=engineStatus.models[selectedModel];
+  if(m.ready&&(selectedModel==='ltx_kaggle'||selectedModel==='wan_kaggle')){
+    box.textContent=label+': conectado ✓ conta @'+(m.kaggle_username||'')+'. Roda na GPU grátis do Kaggle (Tesla T4, cota ~30h/semana da sua conta), kernel privado. Demora alguns minutos por vídeo — o progresso aparece abaixo.';
+  }else if(m.ready){
+    box.textContent=label+': pronto nesta máquina ✓ GPU detectada: '+(engineStatus.gpu.name||'')+' ('+engineStatus.gpu.vram_gb+'GB VRAM). A geração roda local e pode levar minutos.';
+  }else if(selectedModel==='kling'){
+    box.textContent='Kling: modelo fechado/proprietário. Não existe código nosso do Kling para juntar (só vídeos gerados no site deles) e o modelo deles não dá para baixar, extrair nem rodar local — por isso ele NÃO gera aqui e não vem no ZIP. Para usar Kling, é só pela conta/API oficial do Kling (paga, chave obtida no site oficial). Aqui na VEXORA, IA de verdade e grátis é o LTX-Video no Kaggle.';
+  }else if(selectedModel==='hunyuan'){
+    box.textContent='HunyuanVideo: não roda na GPU grátis do Kaggle (Tesla T4 15GB) — ele pede >= 45GB de VRAM. Só ativa numa máquina com GPU >= 45GB + pesos locais. Falta aqui:\n• '+m.missing.join('\n• ');
+  }else{
+    box.textContent=label+' ainda NÃO está pronto. Falta:\n• '+m.missing.join('\n• ')+'\nPasso a passo no README.md e em models/README.md.';
+  }
+}
+async function refreshEngine(){
+  try{
+    const r=await fetch(ENGINE+'/status',{cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    engineStatus=await r.json();engineOnline=true;
+    $('engineState').textContent='ONLINE';$('engineState').className='ready';
+    $('engineDetail').textContent='127.0.0.1:8765 · '+(engineStatus.gpu.present?('GPU '+engineStatus.gpu.name+' · '+engineStatus.gpu.vram_gb+'GB VRAM'):'sem GPU NVIDIA detectada');
+    $('serverState').textContent='● MOTOR IA ONLINE';$('serverState').classList.remove('bad');var ag=(engineStatus&&engineStatus.agent)||{};var ab=$('agentState');if(ab){ab.textContent=ag.connected?('● '+(ag.agent||'MUS').toUpperCase()+' CONECTADO'):'○ MUS NÃO CONECTADO';ab.classList.toggle('bad',!ag.connected);}
+  }catch(e){
+    engineOnline=false;engineStatus=null;
+    $('engineState').textContent='OFFLINE';$('engineState').className='pending';
+    $('engineDetail').textContent='127.0.0.1:8765 — desligado (rode start-engine)';
+  }
+  setModelBadges();describeModel();
+  if(typeof setConnectState==='function')setConnectState();
+}
+$('refreshEngine').addEventListener('click',refreshEngine);
+
+function updateGenerateLabel(){
+  if(selectedModel==='procedural'){
+    $('generate').textContent=mode==='image'?'▧ ANIMAR IMAGEM MP4':'✦ GERAR VÍDEO MP4';
+    $('engineInfo').textContent='Motor local pronto. A geração usa o navegador e não envia seus arquivos para a internet.';
+  }else{
+    $('generate').textContent='✦ GERAR COM '+MODEL_LABELS[selectedModel].toUpperCase();
+    $('engineInfo').textContent=(selectedModel==='ltx_kaggle'||selectedModel==='wan_kaggle')
+      ?'Geração no Kaggle: o prompt (e a imagem, se houver) vai para um kernel privado da sua conta Kaggle e o MP4 volta pra cá. O estilo visual entra como palavra no prompt. Demora minutos.'
+      :'Geração de IA local pelo motor em 127.0.0.1:8765. O estilo visual escolhido entra como palavra no prompt. Nada sai do seu PC.';
+  }
+}
+document.querySelectorAll('.model').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.model').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');selectedModel=b.dataset.model;
+  describeModel();updateGenerateLabel();
+}));
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',updateGenerateLabel));
+
+const STYLE_WORDS={cinema:'cinematic lighting',cartoon:'cartoon style',anime:'anime style',space:'sci-fi space scene',sunset:'golden sunset light',horror:'dark horror mood'};
+function setProgress(pct){
+  const wrap=$('progressWrap');
+  if(pct===null){wrap.style.display='none';return;}
+  wrap.style.display='block';$('progressBar').style.width=Math.max(0,Math.min(100,pct))+'%';
+}
+async function aiGenerate(){
+  if(generating)return;
+  const label=MODEL_LABELS[selectedModel];
+  if(mode==='image'&&!imageData){$('status').textContent='Escolha uma imagem primeiro.';return;}
+  if(mode==='text'&&!$('prompt').value.trim()){$('status').textContent='Escreva uma ideia primeiro.';return;}
+  await refreshEngine();
+  if(!engineOnline){
+    $('status').textContent='Motor local desligado. Rode start-engine e tente de novo.';
+    describeModel();return;
+  }
+  const m=engineStatus.models[selectedModel];
+  if(!m.ready){
+    $('status').textContent=label+' não está pronto: veja o que falta acima.';
+    describeModel();return;
+  }
+  generating=true;$('generate').disabled=true;$('result').innerHTML='';setProgress(0);
+  const duration=Math.max(3,Math.min(30,Number($('duration').value)||8));
+  const prompt=clean($('prompt').value,180);
+  const fullPrompt=(prompt?prompt+', ':'')+(STYLE_WORDS[style]||'');
+  try{
+    $('status').textContent='Enviando para o motor local ('+label+')…';
+    const r=await fetch(ENGINE+'/generate',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:selectedModel,mode:mode,prompt:fullPrompt,format:format,duration:duration,image:mode==='image'?imageData:undefined})});
+    const data=await r.json();
+    if(!r.ok){
+      throw new Error((data.error||'Falha ao iniciar')+(data.missing?'\n• '+data.missing.join('\n• '):''));
+    }
+    const jobId=data.job_id;
+    while(true){
+      await new Promise(res=>setTimeout(res,2000));
+      const jr=await fetch(ENGINE+'/jobs/'+jobId,{cache:'no-store'});
+      const job=await jr.json();
+      if(!jr.ok)throw new Error(job.error||'Job não encontrado');
+      setProgress(job.progress||0);
+      const tail=(job.log_tail||[]).filter(l=>l.indexOf('PROGRESS')!==0).slice(-1)[0]||'';
+      $('status').textContent=label+' gerando… '+(job.progress||0)+'%'+(tail?' · '+tail.slice(0,90):'');
+      if(job.state==='done'){
+        const url=ENGINE+'/outputs/'+job.output;
+        $('result').innerHTML='';
+        const v=document.createElement('video');v.controls=true;v.playsInline=true;v.src=url;
+        const a=document.createElement('a');a.href=url;a.download=job.output;a.textContent='⬇ BAIXAR VÍDEO MP4';
+        $('result').append(v,a);
+        historyItems.unshift({url:url,filename:job.output,prompt:prompt||label,duration:duration,format:format,mode:mode,modelLabel:label});
+        if(historyItems.length>30)historyItems.pop();
+        loadHistory();setProgress(100);
+        $('status').textContent='Vídeo criado com sucesso com '+label+'!';
+        break;
+      }
+      if(job.state==='error')throw new Error(job.error||'Erro na geração');
+    }
+  }catch(e){
+    $('status').textContent='Erro: '+(e&&e.message?e.message:'Falha na geração');
+  }finally{
+    generating=false;$('generate').disabled=false;
+    setTimeout(()=>setProgress(null),1200);
+  }
+}
+$('generate').addEventListener('click',()=>{
+  if(selectedModel==='procedural')proceduralGenerate();
+  else aiGenerate();
+});
+function setConnectState(){
+  const el=$('connectState'),btn=$('disconnectKaggle');
+  if(!engineOnline){
+    el.textContent='Motor local desligado: ligue o start-engine pra conectar o Kaggle.';
+    btn.classList.add('hidden');return;
+  }
+  const k=engineStatus.kaggle||{};
+  if(k.connected){
+    el.textContent='✓ Kaggle conectado: @'+k.username+' — LTX-Video na GPU grátis liberado.';
+    btn.classList.remove('hidden');
+    if(!$('kaggleUser').value)$('kaggleUser').value=k.username||'';
+  }else{
+    el.textContent='Kaggle desconectado. Cole usuário + token e toque em CONECTAR E TESTAR.';
+    btn.classList.add('hidden');
+  }
+}
+$('connectKaggle').addEventListener('click',async()=>{
+  const username=$('kaggleUser').value.trim(),token=$('kaggleToken').value.trim();
+  if(!username||!token){$('connectState').textContent='Preencha usuário e token do Kaggle.';return;}
+  $('connectState').textContent='Testando o token no Kaggle…';
+  try{
+    const r=await fetch(ENGINE+'/connect/kaggle',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:username,token:token})});
+    const data=await r.json();
+    if(!r.ok)throw new Error(data.error||'Falha ao conectar');
+    $('kaggleToken').value='';
+    $('connectState').textContent='✓ '+(data.message||'Kaggle conectado');
+    await refreshEngine();
+  }catch(e){
+    $('connectState').textContent='Erro: '+(e.message||e)+' (motor ligado? start-engine)';
+  }
+});
+$('disconnectKaggle').addEventListener('click',async()=>{
+  try{await fetch(ENGINE+'/disconnect/kaggle',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});}catch(e){}
+  $('kaggleToken').value='';
+  await refreshEngine();
+});
+refreshEngine();
+
+</script></body></html>

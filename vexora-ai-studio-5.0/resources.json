@@ -1,0 +1,74 @@
+{
+  "modelstudio": [
+    {
+      "name": "ModelStudio CLI (Bailian/DashScope)",
+      "url": "https://github.com/modelstudioai/cli",
+      "desc": "CLI oficial da Alibaba p/ agentes chamarem modelos Model Studio",
+      "status": "precisa chave Model Studio (paga)",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "ModelStudio Skills",
+      "url": "https://github.com/modelstudioai/skills",
+      "desc": "Skills de agente p/ Model Studio (recomendar modelo, docs, preços)",
+      "status": "precisa chave Model Studio (paga)",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "OpenAgentPack",
+      "url": "https://github.com/modelstudioai/OpenAgentPack",
+      "desc": "Gerenciar/migrar agentes de nuvem com Git+YAML (IaC)",
+      "status": "código aberto; agentes na nuvem pedem conta/chave",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "OpenWork",
+      "url": "https://github.com/modelstudioai/openwork",
+      "desc": "App desktop local-first p/ fluxos de agente de IA",
+      "status": "app aberto; modelos pedem chave",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "LiveTranslate Demo",
+      "url": "https://github.com/modelstudioai/livetranslatedemo",
+      "desc": "Demo de tradução ao vivo qwen3.5-livetranslate no navegador",
+      "status": "precisa chave DashScope (paga)",
+      "license": "sem licença declarada"
+    },
+    {
+      "name": "awesome-happyhorse-prompts",
+      "url": "https://github.com/modelstudioai/awesome-happyhorse-prompts",
+      "desc": "Link pedido pelo Fel",
+      "status": "repo não encontrado na org (404 em 2026-12-21)",
+      "license": "-"
+    },
+    {
+      "name": "ModelStudio Site",
+      "url": "https://github.com/modelstudioai/modelstudioai.github.io",
+      "desc": "Site oficial Model Studio AI",
+      "status": "só site/documentação",
+      "license": "sem licença declarada"
+    },
+    {
+      "name": "ModelStudio Blog",
+      "url": "https://github.com/modelstudioai/blog",
+      "desc": "Artigos e estudos de caso",
+      "status": "só leitura",
+      "license": "sem licença declarada"
+    },
+    {
+      "name": "modelstudioai/.github",
+      "url": "https://github.com/modelstudioai/.github",
+      "desc": "Perfil/config da organização no GitHub",
+      "status": "só perfil da org",
+      "license": "-"
+    },
+    {
+      "name": "Todos os repos ModelStudio",
+      "url": "https://github.com/orgs/modelstudioai/repositories",
+      "desc": "Lista completa da organização",
+      "status": "só lista",
+      "license": "-"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "auth": "Nenhuma para o motor local (só 127.0.0.1). O token do Kaggle fica guardado só no motor local (.vexora-local.json, fora do ZIP) via POST /connect/kaggle e nunca é devolvido pelas rotas.",
+  "base_url": "http://127.0.0.1:8765",
+  "description": "Conector local do estúdio VEXORA AI STUDIO 5.0. Um agente (ex.: Mus) se conecta lendo este manifesto, checa GET /status, gera com POST /generate, acompanha GET /jobs/<id> e baixa o MP4 em GET /outputs/<arquivo>. O motor precisa estar ligado (start-engine.bat/.sh). Sem API paga; nenhuma geração é simulada.",
+  "endpoints": [
+    {
+      "description": "manifesto + status resumido (é por aqui que o agente se conecta)",
+      "method": "GET",
+      "path": "/connector"
+    },
+    {
+      "body": {
+        "agent": "Mus"
+      },
+      "description": "agente se conecta ao estúdio; presença aparece no site e no /status",
+      "method": "POST",
+      "path": "/connector/connect"
+    },
+    {
+      "description": "GPU local, modelos prontos/faltando, Kaggle conectado ou não",
+      "method": "GET",
+      "path": "/status"
+    },
+    {
+      "description": "lista de modelos com ready/missing/modes",
+      "method": "GET",
+      "path": "/models"
+    },
+    {
+      "body": {
+        "token": "KGAT_...",
+        "username": "seu_usuario_kaggle"
+      },
+      "description": "valida o token com uma leitura real no Kaggle e guarda só no config local do motor",
+      "method": "POST",
+      "path": "/connect/kaggle"
+    },
+    {
+      "description": "apaga o token guardado localmente",
+      "method": "POST",
+      "path": "/disconnect/kaggle"
+    },
+    {
+      "body": {
+        "duration": "3-30 (segundos)",
+        "format": "9:16|16:9|1:1",
+        "image": "data:image/png;base64,... (só mode=image)",
+        "mode": "text|image",
+        "model": "ltx_kaggle|wan_kaggle|wan22|ltx|hunyuan",
+        "prompt": "descrição da cena"
+      },
+      "description": "cria job real; responde 202 {job_id} ou 409 com a lista do que falta",
+      "method": "POST",
+      "path": "/generate"
+    },
+    {
+      "description": "state running|done|error, progress 0-100, log_tail, output (nome do MP4)",
+      "method": "GET",
+      "path": "/jobs/<id>"
+    },
+    {
+      "description": "baixa o MP4 gerado",
+      "method": "GET",
+      "path": "/outputs/<arquivo>"
+    }
+  ],
+  "how_an_agent_connects": [
+    "1. Ligue o motor: start-engine.bat (Windows) ou ./start-engine.sh (Linux/Termux).",
+    "2. GET http://127.0.0.1:8765/connector — leia o manifesto e o status.",
+    "3. Se kaggle.connected for false, peça ao usuário para conectar no campo Conectar Kaggle da interface (ou POST /connect/kaggle com o token dele).",
+    "4. POST /generate com model=ltx_kaggle ou wan_kaggle, mode, prompt, format, duration.",
+    "5. Faça poll em GET /jobs/<job_id> a cada ~10-20s até state=done (Kaggle demora minutos) ou error (mostre o erro real).",
+    "6. Baixe GET /outputs/<output> e entregue o MP4."
+  ],
+  "models": {
+    "hunyuan": "HunyuanVideo: não roda na GPU grátis do Kaggle (15GB); precisa GPU >=45GB VRAM + repo/pesos locais; só texto.",
+    "ltx": "LTX-Video 2B local: precisa GPU >=8GB VRAM + pesos nesta máquina.",
+    "ltx_kaggle": "LTX-Video 2B na GPU grátis do Kaggle do usuário conectado (Tesla T4 15GB, cota ~30h/semana, demora minutos). Texto e imagem.",
+    "wan22": "Wan 2.2 TI2V-5B local: precisa GPU >=24GB VRAM + repo/pesos nesta máquina.",
+    "kling": "Modelo fechado/proprietário: não roda local, não vem no ZIP, não gera por este conector. Só via conta/API oficial do Kling (paga).",
+    "wan_kaggle": "Wan 2.2 TI2V-5B na GPU grátis do Kaggle do usuário conectado (fp16+offload+ftfy, 480x832, Tesla T4 15GB, cota ~30h/semana, demora minutos). Texto e imagem."
+  },
+  "name": "VEXORA AI STUDIO Connector",
+  "notes": [
+    "Uma geração por vez; job em andamento responde 409.",
+    "Sem modelo pronto, /generate responde 409 com missing[] — nunca simula vídeo.",
+    "O kernel do Kaggle é privado, GPU+internet, na conta do usuário."
+  ],
+  "version": "5.0"
+}

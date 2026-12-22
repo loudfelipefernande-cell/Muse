@@ -1,0 +1,9 @@
+# Config local do usuário (token do Kaggle) — NUNCA versionar/compartilhar
+.vexora-local.json
+__pycache__/
+outputs/*.mp4
+outputs/*.png
+models/*/Wan2.2/
+models/*/Wan2.2-TI2V-5B/
+models/*/LTX-Video/
+models/*/HunyuanVideo/
